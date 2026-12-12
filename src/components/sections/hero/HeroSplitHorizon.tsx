@@ -26,7 +26,7 @@ const clamp01 = (v: number) => Math.min(1, Math.max(0, v));
 const HeroSplitHorizon = ({
   titleTop = "Applied research",
   titleBottom = "for living data",
-  description = "Northfield Labs builds forecasting and language models for teams whose data changes every hour.",
+  description = "Digimade delivers round-the-clock AI receptionist coverage with zero missed calls and seamless CRM integration.",
   readout = { value: "Est. 2014", label: "212 field sites, one standard of evidence" },
   beacon = { label: "Field site 212", coordinates: "N 59.33 / E 18.06", elevation: 41.2 },
   primaryButton = { text: "Start a study", href: "#contact" },

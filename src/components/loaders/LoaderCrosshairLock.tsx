@@ -29,7 +29,7 @@ const CORNERS = [
   { place: "border-b border-r", left: false, top: false },
 ];
 
-const LoaderCrosshairLock = ({ brand = "Northfield Labs", logoSrc, coordinates = "N 59.33 / E 18.06", onComplete }: LoaderCrosshairLockProps) => {
+const LoaderCrosshairLock = ({ brand = "Digimade.tech", logoSrc, coordinates = "N 37.78 / W 122.39", onComplete }: LoaderCrosshairLockProps) => {
   const reduce = useReducedMotion();
   const finish = useRef(onComplete);
   const [geo, setGeo] = useState<Geometry | null>(null);

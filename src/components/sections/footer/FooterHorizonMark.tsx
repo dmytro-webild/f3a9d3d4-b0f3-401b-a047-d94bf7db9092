@@ -38,10 +38,10 @@ const splitMark = (brand: string): [string, string, boolean] => {
 };
 
 const FooterHorizonMark = ({
-  brand = "Northfield",
-  coordinates = "N 59.33 / E 18.06",
-  location = "Stockholm, Sweden",
-  copyright = "© 2026 Northfield Labs",
+  brand = "Digimade.tech",
+  coordinates = "N 37.78 / W 122.39",
+  location = "San Francisco, CA",
+  copyright = "© 2026 Digimade.tech. All rights reserved.",
   backToTop = { text: "Back to top", href: "#hero" },
   legal = [{ text: "Privacy", href: "#" }],
   columns = DEFAULT_COLUMNS,

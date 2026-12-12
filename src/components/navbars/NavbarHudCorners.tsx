@@ -21,17 +21,17 @@ type NavbarHudCornersProps = {
 const EASE = [0.16, 1, 0.3, 1] as const;
 
 const NavbarHudCorners = ({
-  brand = "Northfield Labs",
+  brand = "Digimade.tech",
   logoSrc,
   navItems = [
-    { name: "Lab", href: "#about" },
-    { name: "Research", href: "#services" },
-    { name: "Work", href: "#gallery" },
-    { name: "Team", href: "#team" },
-    { name: "Contact", href: "#contact" },
+    { name: "Platform", href: "#about" },
+    { name: "Features", href: "#gallery" },
+    { name: "Pricing", href: "#pricing" },
+    { name: "FAQ", href: "#faq" },
+    { name: "Contact", href: "#cta" },
   ],
-  primaryButton = { text: "Let's talk", href: "#contact" },
-  contactLink = { text: "hello@northfield.ai", href: "mailto:hello@northfield.ai" },
+  primaryButton = { text: "Book Demo", href: "#cta" },
+  contactLink = { text: "hello@digimade.tech", href: "mailto:hello@digimade.tech" },
   menuText = "Menu",
   closeText = "Close",
   introDelay = 0,
