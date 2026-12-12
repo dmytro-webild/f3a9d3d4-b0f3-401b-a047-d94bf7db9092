@@ -1,4 +1,4 @@
-import HeroSplitHorizon from "@/components/sections/hero/HeroSplitHorizon";
+import ScreenWellHero from "@/components/showcase/ScreenWellHero";
 import AboutSurveyNote from "@/components/sections/about/AboutSurveyNote";
 import GallerySurveyStack from "@/components/sections/gallery/GallerySurveyStack";
 import MetricsReadoutGrid from "@/components/sections/metrics/MetricsReadoutGrid";
@@ -20,8 +20,8 @@ export default function HomePage() {
         coordinates="N 37.78 / W 122.39"
       />
 
-      <div id="hero" data-webild-section="HeroSplitHorizon" data-webild-section-id="HeroSplitHorizon-1" data-section="hero" className="relative z-10" data-terrain="rise" data-scene>
-        <HeroSplitHorizon
+      <div id="hero" data-webild-section="ScreenWellHero" data-webild-section-id="ScreenWellHero-1" data-section="hero" className="relative z-10" data-terrain="rise" data-scene>
+        <ScreenWellHero
           titleTop="24/7 Reception"
           titleBottom="Zero Missed Calls"
           description="Digimade handles inquiries and routes calls with human-like warmth around the clock."
@@ -43,7 +43,6 @@ export default function HomePage() {
             href: "#gallery"
           }}
           scrollLabel="Scroll to explore"
-          introDelay={1.6}
         />
       </div>
 
