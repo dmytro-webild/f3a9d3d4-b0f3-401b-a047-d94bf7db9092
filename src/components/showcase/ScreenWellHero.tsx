@@ -103,12 +103,12 @@ function createTechCanvasTexture(
 
   // Presets derived ONLY from existing site headings, features and metrics
   const presets = [
-    { label: "24/7 RECEPTION", sub: "Digimade Reception", val: "99.8%" },
-    { label: "ZERO MISSED CALLS", sub: "San Francisco HQ", val: "24/7" },
-    { label: "FIRST-CALL RESOLUTION", sub: "Digimade Reception", val: "99.8%" },
-    { label: "24/7 GLOBAL COVERAGE", sub: "San Francisco HQ", val: "100%" },
-    { label: "BANK-GRADE ENCRYPTION", sub: "Digimade Reception", val: "100%" },
-    { label: "NEAR-ZERO LATENCY", sub: "San Francisco HQ", val: "4.9/5" },
+    { label: "24/7 RECEPTION", sub: "Digimade Reception", val: "24/7" },
+    { label: "ZERO MISSED CALLS", sub: "San Francisco HQ", val: "ONLINE" },
+    { label: "TRANSPARENT PRICING", sub: "Digimade Subscription", val: "$20/mo" },
+    { label: "ONE-TIME SETUP", sub: "Onboarding Package", val: "$29.99" },
+    { label: "BANK-GRADE ENCRYPTION", sub: "Digimade Security", val: "SECURE" },
+    { label: "NEAR-ZERO LATENCY", sub: "Voice Engine", val: "AI VOICE" },
   ];
   const p = presets[index % presets.length];
 

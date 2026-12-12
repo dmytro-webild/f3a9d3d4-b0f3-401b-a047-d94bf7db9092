@@ -1,8 +1,7 @@
 import ScreenWellHero from "@/components/showcase/ScreenWellHero";
 import AboutSurveyNote from "@/components/sections/about/AboutSurveyNote";
 import GallerySurveyStack from "@/components/sections/gallery/GallerySurveyStack";
-import MetricsReadoutGrid from "@/components/sections/metrics/MetricsReadoutGrid";
-import TestimonialClientIndex from "@/components/sections/testimonial/TestimonialClientIndex";
+import PricingPlanCard from "@/components/sections/pricing/PricingPlanCard";
 import FaqLogIndex from "@/components/sections/faq/FaqLogIndex";
 import CtaHorizonSplit from "@/components/sections/statement/CtaHorizonSplit";
 import TerrainDotStage from "@/components/kit/TerrainDotStage";
@@ -25,10 +24,6 @@ export default function HomePage() {
           titleTop="24/7 Reception"
           titleBottom="Zero Missed Calls"
           description="Digimade handles inquiries and routes calls with human-like warmth around the clock."
-          readout={{
-            value: "99.8%",
-            label: "First-call resolution rate across calls"
-          }}
           beacon={{
             label: "San Francisco HQ",
             coordinates: "N 37.78 / W 122.39",
@@ -54,24 +49,7 @@ export default function HomePage() {
           imageSrc="https://img.b2bpic.net/free-photo/group-young-businesspeople-meeting-office_171337-7269.jpg"
           imageAlt="Group of young businesspeople in a meeting at office"
           meta="SF HQ / Engine V4.2 / Active 2026"
-          items={[
-            {
-              value: "99.8%",
-              label: "First call resolution"
-            },
-            {
-              value: "45%",
-              label: "Cost reduction"
-            },
-            {
-              value: "4.9/5",
-              label: "Caller rating"
-            },
-            {
-              value: "24/7",
-              label: "Call coverage"
-            }
-          ]}
+          items={[]}
           primaryButton={{
             text: "Explore features",
             href: "#gallery"
@@ -127,85 +105,21 @@ export default function HomePage() {
         />
       </div>
 
-      <div id="metrics" data-webild-section="MetricsReadoutGrid" data-webild-section-id="MetricsReadoutGrid-1" data-section="metrics" className="relative z-10" data-terrain="pulse">
-        <MetricsReadoutGrid
-          label="RESULTS"
-          title="Quantifiable front-office performance"
-          items={[
-            {
-              value: 99.8,
-              unit: "%",
-              label: "First-call resolution"
-            },
-            {
-              value: 45,
-              unit: "%",
-              label: "Front-office cost savings"
-            },
-            {
-              value: 4.9,
-              unit: "/5",
-              label: "Average caller rating"
-            },
-            {
-              value: 100,
-              unit: "%",
-              label: "Inbound call coverage"
-            }
-          ]}
-        />
-      </div>
-
-      <div id="testimonial" data-webild-section="TestimonialClientIndex" data-webild-section-id="TestimonialClientIndex-1" data-section="testimonial" className="relative z-10" data-terrain="valley">
-        <TestimonialClientIndex
-          label="Client Feedback"
-          title="Trusted by modern operations leaders"
-          button={{
-            text: "Schedule Demo",
+      <div id="pricing" data-webild-section="PricingPlanCard" data-webild-section-id="PricingPlanCard-1" data-section="pricing" className="relative z-10" data-terrain="valley">
+        <PricingPlanCard
+          label="Pricing"
+          title="Simple, transparent pricing"
+          description="Deploy your AI receptionist with a flat $29.99 setup fee and $20 monthly subscription."
+          setupFee="$29.99"
+          monthlyFee="$20"
+          primaryButton={{
+            text: "Book a demo",
             href: "#cta"
           }}
-          items={[
-            {
-              client: "Vanguard Logistics",
-              quote: "Digimade handles our high call volume without a hitch. Clients constantly compliment the quick response times.",
-              name: "Caleb Henderson",
-              role: "VP of Operations",
-              imageSrc: "https://img.b2bpic.net/free-photo/portrait-person-working-while-standing_23-2148961754.jpg",
-              imageAlt: "Portrait of person working while standing"
-            },
-            {
-              client: "Apex Ventures",
-              quote: "Setup took less than a day, and our team immediately saved hours every week on phone duty.",
-              name: "Molly Kelly",
-              role: "Startup Founder",
-              imageSrc: "https://img.b2bpic.net/free-photo/side-view-woman-working-from-home_23-2149476692.jpg",
-              imageAlt: "Side view woman working from home"
-            },
-            {
-              client: "Summit Medical",
-              quote: "Patient phone inquiries are accurately routed every single time, even outside of normal clinic hours.",
-              name: "Connor Price",
-              role: "Clinic Director",
-              imageSrc: "https://img.b2bpic.net/free-photo/happy-elderly-man-sitting-armchair-using-digital-tablet_23-2147859722.jpg",
-              imageAlt: "Happy elderly man sitting on armchair using digital tablet"
-            },
-            {
-              client: "Ramirez Legal",
-              quote: "Professional, instant, and reliable. Our legal firm never misses a prospective client call now.",
-              name: "Katie Ramirez",
-              role: "Managing Partner",
-              imageSrc: "https://img.b2bpic.net/free-photo/young-beauty-woman-working-laptop-coffee-shop_231208-4722.jpg",
-              imageAlt: "Young beauty woman working at laptop in coffee shop"
-            },
-            {
-              client: "Nova Creative",
-              quote: "The caller screening feature keeps my calendar protected so I can focus on client work.",
-              name: "Nathan Brooks",
-              role: "Agency Lead",
-              imageSrc: "https://img.b2bpic.net/free-photo/confident-businessman-smiling_107420-84734.jpg",
-              imageAlt: "Confident businessman smiling"
-            }
-          ]}
+          secondaryButton={{
+            text: "Call +1 331-314-6742",
+            href: "tel:+13313146742"
+          }}
         />
       </div>
 
@@ -259,8 +173,8 @@ export default function HomePage() {
             href: "mailto:hello@digimade.tech"
           }}
           secondaryButton={{
-            text: "Call sales team",
-            href: "tel:+14158002470"
+            text: "Call +1 331-314-6742",
+            href: "tel:+13313146742"
           }}
         />
       </div>

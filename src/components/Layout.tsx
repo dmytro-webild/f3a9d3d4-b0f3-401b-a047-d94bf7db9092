@@ -18,12 +18,8 @@ export default function Layout() {
               href: "#gallery"
             },
             {
-              name: "Metrics",
-              href: "#metrics"
-            },
-            {
-              name: "Reviews",
-              href: "#testimonial"
+              name: "Pricing",
+              href: "#pricing"
             },
             {
               name: "FAQ",
@@ -77,8 +73,8 @@ export default function Layout() {
                   href: "#gallery"
                 },
                 {
-                  text: "Performance Metrics",
-                  href: "#metrics"
+                  text: "Pricing Plans",
+                  href: "#pricing"
                 },
                 {
                   text: "Security FAQ",
@@ -92,10 +88,6 @@ export default function Layout() {
                 {
                   text: "Mission & Story",
                   href: "#about"
-                },
-                {
-                  text: "Client Stories",
-                  href: "#testimonial"
                 },
                 {
                   text: "Get Started",
@@ -115,8 +107,8 @@ export default function Layout() {
                   href: "mailto:hello@digimade.tech"
                 },
                 {
-                  text: "System FAQ",
-                  href: "#faq"
+                  text: "Call +1 331-314-6742",
+                  href: "tel:+13313146742"
                 }
               ]
             }
