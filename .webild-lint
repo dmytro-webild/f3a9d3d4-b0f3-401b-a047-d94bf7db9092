@@ -1,0 +1,10 @@
+src/components/Layout.tsx
+src/components/sections/about/AboutSurveyNote.tsx
+src/components/sections/faq/FaqLogIndex.tsx
+src/components/sections/footer/FooterHorizonMark.tsx
+src/components/sections/gallery/GallerySurveyStack.tsx
+src/components/sections/hero/HeroSplitHorizon.tsx
+src/components/sections/metrics/MetricsReadoutGrid.tsx
+src/components/sections/statement/CtaHorizonSplit.tsx
+src/components/sections/testimonial/TestimonialClientIndex.tsx
+src/pages/HomePage.tsx
