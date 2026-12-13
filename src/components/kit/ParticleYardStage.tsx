@@ -157,7 +157,13 @@ export default function ParticleYardStage({ introDelay = 0, variant = "logistics
     const N = Math.round((small ? 34000 : 80000) * density);
     let disposed = false;
 
-    const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: false, powerPreference: "high-performance" });
+    let renderer: THREE.WebGLRenderer;
+    try {
+      renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: false, powerPreference: "high-performance" });
+    } catch (e) {
+      console.warn("ParticleYardStage WebGL renderer creation skipped:", e);
+      return;
+    }
     renderer.setPixelRatio(Math.min(devicePixelRatio, maxDpr ?? (small ? 1.5 : 2)));
     const scene = new THREE.Scene();
     const camera = new THREE.PerspectiveCamera(34, 1, 0.1, 200);

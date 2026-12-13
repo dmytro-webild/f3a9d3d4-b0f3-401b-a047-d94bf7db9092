@@ -3,27 +3,67 @@ import { Outlet } from "react-router-dom";
 import NavbarHudCorners from "@/components/navbars/NavbarHudCorners";
 import FooterHorizonMark from "@/components/sections/footer/FooterHorizonMark";
 import LegalModal from "@/components/modals/LegalModal";
+import {
+  trackAdVisitor,
+  trackLiveDemoInteraction,
+  trackCheckoutInitiation,
+  getAttributedStripeCheckoutUrl,
+  trackVerifiedPurchase,
+} from "@/utils/analytics";
 
 export default function Layout() {
   const [legalType, setLegalType] = useState<"privacy" | "terms" | null>(null);
 
   useEffect(() => {
+    trackAdVisitor();
+
+    // Check if customer just completed Stripe checkout return
+    const searchParams = new URLSearchParams(window.location.search);
+    const sessionOrTx = searchParams.get("session_id") || searchParams.get("transaction_id") || searchParams.get("purchase_id");
+    if (sessionOrTx) {
+      trackVerifiedPurchase(sessionOrTx);
+    }
+  }, []);
+
+  useEffect(() => {
     const handleGlobalClick = (e: MouseEvent) => {
       const anchor = (e.target as HTMLElement | null)?.closest?.("a[href]") as HTMLAnchorElement | null;
       if (!anchor) return;
-      const href = anchor.getAttribute("href") || "";
+      const rawHref = anchor.getAttribute("href") || "";
+      const dmd = anchor.getAttribute("data-dmd") || "";
 
-      if (href === "#privacy") {
+      if (rawHref === "#privacy") {
         e.preventDefault();
         setLegalType("privacy");
-      } else if (href === "#terms") {
+        return;
+      }
+
+      if (rawHref === "#terms") {
         e.preventDefault();
         setLegalType("terms");
+        return;
+      }
+
+      if (rawHref.includes("buy.stripe.com") || dmd === "pay") {
+        trackCheckoutInitiation();
+        const attributedUrl = getAttributedStripeCheckoutUrl(rawHref.startsWith("http") ? rawHref : undefined);
+        anchor.href = attributedUrl;
+        return;
+      }
+
+      if (rawHref === "#try-live" || dmd === "live") {
+        trackLiveDemoInteraction("live");
+        return;
+      }
+
+      if (rawHref === "#try-business" || dmd === "business") {
+        trackLiveDemoInteraction("business");
+        return;
       }
     };
 
-    document.addEventListener("click", handleGlobalClick);
-    return () => document.removeEventListener("click", handleGlobalClick);
+    document.addEventListener("click", handleGlobalClick, true);
+    return () => document.removeEventListener("click", handleGlobalClick, true);
   }, []);
 
   return (

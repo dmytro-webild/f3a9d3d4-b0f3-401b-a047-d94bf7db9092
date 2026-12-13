@@ -151,7 +151,13 @@ export default function TerrainDotStage({ className }: TerrainDotStageProps) {
     const NEAR = 6;
     const N = GRID * GRID;
 
-    const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: false, powerPreference: "high-performance" });
+    let renderer: THREE.WebGLRenderer;
+    try {
+      renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: false, powerPreference: "high-performance" });
+    } catch (e) {
+      console.warn("WebGL renderer creation skipped:", e);
+      return;
+    }
     renderer.setPixelRatio(Math.min(devicePixelRatio, small ? 1.25 : 1.5));
     renderer.setClearColor(0x000000, 0);
     const scene = new THREE.Scene();
