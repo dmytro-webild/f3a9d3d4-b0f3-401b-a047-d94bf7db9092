@@ -10,6 +10,10 @@ export default function Layout() {
           brand="Digimade.tech"
           navItems={[
             {
+              name: "Missed Call",
+              href: "#missed-call"
+            },
+            {
               name: "Platform",
               href: "#about"
             },
