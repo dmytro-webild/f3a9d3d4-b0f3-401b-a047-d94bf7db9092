@@ -197,14 +197,6 @@ export default function ScreenWellHero({
     coordinates: "N 37.78 / W 122.39",
     elevation: 15,
   },
-  primaryButton = {
-    text: "Book a demo",
-    href: "#cta",
-  },
-  secondaryButton = {
-    text: "Explore features",
-    href: "#gallery",
-  },
   length = 2.2,
   scrollLabel = "Scroll to explore",
   ariaLabel = "Hero Screen Tunnel",
@@ -612,20 +604,17 @@ export default function ScreenWellHero({
             </div>
 
             {/* Action Buttons */}
-            {(primaryButton || secondaryButton) && (
-              <div className="pointer-events-auto mt-2 flex flex-wrap justify-center gap-3">
-                {primaryButton && (
-                  <a href={primaryButton.href} className="btn-primary min-w-[10rem]">
-                    <span className="btn-label">{primaryButton.text}</span>
-                  </a>
-                )}
-                {secondaryButton && (
-                  <a href={secondaryButton.href} className="btn-secondary min-w-[10rem]">
-                    <span className="btn-label">{secondaryButton.text}</span>
-                  </a>
-                )}
-              </div>
-            )}
+            <div className="pointer-events-auto mt-2 flex flex-wrap justify-center gap-3">
+              <a href="#try-live" className="btn-primary min-w-[9.5rem]">
+                <span className="btn-label">TRY IT LIVE</span>
+              </a>
+              <a href="#try-business" className="btn-secondary min-w-[9.5rem]">
+                <span className="btn-label">TRY WITH YOUR BUSINESS</span>
+              </a>
+              <a href="#pay" className="btn-primary min-w-[9.5rem]">
+                <span className="btn-label">I WANT TO PAY</span>
+              </a>
+            </div>
 
             {/* Sub-readout Card */}
             {readout && (

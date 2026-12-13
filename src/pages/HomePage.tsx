@@ -11,9 +11,7 @@ import LoaderCrosshairLock from "@/components/loaders/LoaderCrosshairLock";
 export default function HomePage() {
   return (
     <>
-      <TerrainDotStage
-
-      />
+      <TerrainDotStage />
 
       <LoaderCrosshairLock
         brand="Digimade.tech"
@@ -31,12 +29,12 @@ export default function HomePage() {
             elevation: 15
           }}
           primaryButton={{
-            text: "Book a demo",
-            href: "#cta"
+            text: "TRY IT LIVE",
+            href: "#try-live"
           }}
           secondaryButton={{
-            text: "Explore features",
-            href: "#gallery"
+            text: "TRY WITH YOUR BUSINESS",
+            href: "#try-business"
           }}
           scrollLabel="Scroll to explore"
         />
@@ -56,8 +54,8 @@ export default function HomePage() {
           meta="SF HQ / Engine V4.2 / Active 2026"
           items={[]}
           primaryButton={{
-            text: "Explore features",
-            href: "#gallery"
+            text: "TRY WITH YOUR BUSINESS",
+            href: "#try-business"
           }}
         />
       </div>
@@ -67,8 +65,8 @@ export default function HomePage() {
           label="Platform Suite"
           title="Everything your front office needs"
           linkButton={{
-            text: "Book demo",
-            href: "#cta"
+            text: "TRY IT LIVE",
+            href: "#try-live"
           }}
           items={[
             {
@@ -118,12 +116,12 @@ export default function HomePage() {
           setupFee="$29.99"
           monthlyFee="$20"
           primaryButton={{
-            text: "Book a demo",
-            href: "#cta"
+            text: "I WANT TO PAY",
+            href: "#pay"
           }}
           secondaryButton={{
-            text: "Call +1 331-314-6742",
-            href: "tel:+13313146742"
+            text: "TRY IT LIVE",
+            href: "#try-live"
           }}
         />
       </div>
@@ -133,8 +131,8 @@ export default function HomePage() {
           label="Questions"
           title="Frequently asked questions"
           button={{
-            text: "Contact us",
-            href: "#cta"
+            text: "TRY IT LIVE",
+            href: "#try-live"
           }}
           items={[
             {
@@ -174,12 +172,12 @@ export default function HomePage() {
           label="Get started"
           title="Deploy your AI receptionist"
           primaryButton={{
-            text: "Book a live demo",
-            href: "mailto:hello@digimade.tech"
+            text: "TRY IT LIVE",
+            href: "#try-live"
           }}
           secondaryButton={{
-            text: "Call +1 331-314-6742",
-            href: "tel:+13313146742"
+            text: "I WANT TO PAY",
+            href: "#pay"
           }}
         />
       </div>

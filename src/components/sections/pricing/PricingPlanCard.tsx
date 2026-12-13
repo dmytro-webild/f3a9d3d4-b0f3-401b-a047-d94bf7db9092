@@ -35,8 +35,6 @@ const PricingPlanCard = ({
   description = "Deploy your AI receptionist with a flat $29.99 setup fee and $20 monthly subscription.",
   setupFee = "$29.99",
   monthlyFee = "$20",
-  primaryButton = { text: "Book a demo", href: "#cta" },
-  secondaryButton = { text: "Call +1 331-314-6742", href: "tel:+13313146742" },
   features = DEFAULT_FEATURES,
   ariaLabel,
   className,
@@ -126,17 +124,16 @@ const PricingPlanCard = ({
             </div>
 
             {/* CTA Buttons */}
-            <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
-              {primaryButton && (
-                <a href={primaryButton.href} className="btn-primary min-w-[10rem] justify-center text-center">
-                  <span className="btn-label">{primaryButton.text}</span>
-                </a>
-              )}
-              {secondaryButton && (
-                <a href={secondaryButton.href} className="btn-secondary min-w-[10rem] justify-center text-center">
-                  <span className="btn-label">{secondaryButton.text}</span>
-                </a>
-              )}
+            <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
+              <a href="#pay" className="btn-primary min-w-[9.5rem] justify-center text-center">
+                <span className="btn-label">I WANT TO PAY</span>
+              </a>
+              <a href="#try-live" className="btn-secondary min-w-[9.5rem] justify-center text-center">
+                <span className="btn-label">TRY IT LIVE</span>
+              </a>
+              <a href="#try-business" className="btn-secondary min-w-[9.5rem] justify-center text-center">
+                <span className="btn-label">TRY WITH BUSINESS</span>
+              </a>
             </div>
           </motion.div>
 
