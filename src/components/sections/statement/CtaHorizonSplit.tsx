@@ -95,13 +95,13 @@ const CtaHorizonSplit = ({
             transition={{ duration: kit.base, ease: kit.ease, delay: 0.35 }}
             className="flex w-full flex-col items-stretch gap-3 sm:w-auto sm:flex-row sm:flex-wrap sm:items-center justify-center"
           >
-            <a href="#try-live" className="btn-primary min-w-[9.5rem]">
+            <a href="#try-live" data-dmd="live" className="btn-primary min-w-[9.5rem]">
               <p className="btn-label">TRY IT LIVE</p>
             </a>
-            <a href="#try-business" className="btn-secondary min-w-[9.5rem]">
+            <a href="#try-business" data-dmd="business" className="btn-secondary min-w-[9.5rem]">
               <p className="btn-label">TRY WITH YOUR BUSINESS</p>
             </a>
-            <a href="#pay" className="btn-primary min-w-[9.5rem]">
+            <a href="#pay" data-dmd="pay" className="btn-primary min-w-[9.5rem]">
               <p className="btn-label">I WANT TO PAY ($20/mo)</p>
             </a>
           </motion.div>
