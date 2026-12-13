@@ -101,8 +101,8 @@ const CtaHorizonSplit = ({
             <a href="#try-business" data-dmd="business" className="btn-secondary min-w-[9.5rem]">
               <p className="btn-label">TRY WITH YOUR BUSINESS</p>
             </a>
-            <a href="#pay" data-dmd="pay" className="btn-primary min-w-[9.5rem]">
-              <p className="btn-label">I WANT TO PAY ($20/mo)</p>
+            <a href="https://buy.stripe.com/14AbJ28Z82Ei8qrem57ss06" data-dmd="pay" className="btn-primary min-w-[9.5rem]">
+              <p className="btn-label">BUY IT NOW ($29.99 setup + $20/mo)</p>
             </a>
           </motion.div>
         </div>

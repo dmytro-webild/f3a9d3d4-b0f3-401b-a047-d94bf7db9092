@@ -26,7 +26,7 @@ const NavbarHudCorners = ({
   navItems = [
     { name: "TRY IT LIVE", href: "#try-live" },
     { name: "TRY WITH BUSINESS", href: "#try-business" },
-    { name: "I WANT TO PAY ($20/mo)", href: "#pay" },
+    { name: "BUY IT NOW", href: "https://buy.stripe.com/14AbJ28Z82Ei8qrem57ss06" },
     { name: "Missed Call", href: "#missed-call" },
     { name: "Platform", href: "#about" },
     { name: "Pricing", href: "#pricing" },
@@ -77,8 +77,8 @@ const NavbarHudCorners = ({
             <a href="#try-business" data-dmd="business" className="btn-secondary hidden h-[2.75rem] lg:inline-flex">
               <p className="btn-label">TRY WITH BUSINESS</p>
             </a>
-            <a href="#pay" data-dmd="pay" className="btn-primary hidden h-[2.75rem] sm:inline-flex">
-              <p className="btn-label">I WANT TO PAY</p>
+            <a href="https://buy.stripe.com/14AbJ28Z82Ei8qrem57ss06" data-dmd="pay" className="btn-primary hidden h-[2.75rem] sm:inline-flex">
+              <p className="btn-label">BUY IT NOW</p>
             </a>
             <button
               type="button"
@@ -116,7 +116,7 @@ const NavbarHudCorners = ({
                 <li key={`${i}-${item.href}`} className="overflow-hidden pb-[0.15em] -mb-[0.15em]">
                   <motion.a
                     href={item.href}
-                    data-dmd={item.href === "#try-live" ? "live" : item.href === "#try-business" ? "business" : item.href === "#pay" ? "pay" : undefined}
+                    data-dmd={item.href === "#try-live" ? "live" : item.href === "#try-business" ? "business" : (item.href === "#pay" || item.href?.includes("stripe")) ? "pay" : undefined}
                     onClick={() => setOpen(false)}
                     initial={reduce ? false : { x: i % 2 ? "12vw" : "-12vw", opacity: 0 }}
                     animate={{ x: "0vw", opacity: 1 }}

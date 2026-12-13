@@ -41,8 +41,8 @@ export default function Layout() {
               href: "#try-business"
             },
             {
-              name: "I WANT TO PAY ($20/mo)",
-              href: "#pay"
+              name: "BUY IT NOW",
+              href: "https://buy.stripe.com/14AbJ28Z82Ei8qrem57ss06"
             },
             {
               name: "Missed Call",
@@ -112,8 +112,8 @@ export default function Layout() {
                   href: "#try-business"
                 },
                 {
-                  text: "I WANT TO PAY",
-                  href: "#pay"
+                  text: "BUY IT NOW",
+                  href: "https://buy.stripe.com/14AbJ28Z82Ei8qrem57ss06"
                 }
               ]
             },

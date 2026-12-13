@@ -62,7 +62,7 @@ const FaqLogIndex = ({ label = "Questions", title = "Before we start", button, i
             {button && (
               <a
                 href={button.href}
-                data-dmd={button.href === "#try-live" ? "live" : button.href === "#try-business" ? "business" : button.href === "#pay" ? "pay" : undefined}
+                data-dmd={button.href === "#try-live" ? "live" : button.href === "#try-business" ? "business" : (button.href === "#pay" || button.href?.includes("stripe")) ? "pay" : undefined}
                 className="btn-link self-start"
               >
                 {button.text}
