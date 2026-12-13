@@ -1,4 +1,5 @@
 import ScreenWellHero from "@/components/showcase/ScreenWellHero";
+import TailgateMissedCall from "@/components/sections/missedcall/TailgateMissedCall";
 import AboutSurveyNote from "@/components/sections/about/AboutSurveyNote";
 import GallerySurveyStack from "@/components/sections/gallery/GallerySurveyStack";
 import PricingPlanCard from "@/components/sections/pricing/PricingPlanCard";
@@ -39,6 +40,10 @@ export default function HomePage() {
           }}
           scrollLabel="Scroll to explore"
         />
+      </div>
+
+      <div id="missed-call" data-webild-section="TailgateMissedCall" data-webild-section-id="TailgateMissedCall-1" data-section="missedcall" className="relative z-10" data-terrain="valley">
+        <TailgateMissedCall />
       </div>
 
       <div id="about" data-webild-section="AboutSurveyNote" data-webild-section-id="AboutSurveyNote-1" data-section="about" className="relative z-10" data-terrain="valley">
