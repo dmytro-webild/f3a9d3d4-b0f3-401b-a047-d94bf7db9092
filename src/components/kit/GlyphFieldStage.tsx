@@ -123,7 +123,13 @@ export default function GlyphFieldStage({ introDelay = 0, variant = "finance", s
     const CELL = small ? 6 : 7;
     let disposed = false;
 
-    const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: false, powerPreference: "high-performance" });
+    let renderer: THREE.WebGLRenderer;
+    try {
+      renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: false, powerPreference: "high-performance" });
+    } catch (e) {
+      console.warn("GlyphFieldStage WebGL renderer creation skipped:", e);
+      return;
+    }
     renderer.setPixelRatio(Math.min(devicePixelRatio, small ? 1 : 1.5));
     renderer.setClearColor(0, 0);
     const camera = new THREE.PerspectiveCamera(FOV, 1, 0.1, 200);

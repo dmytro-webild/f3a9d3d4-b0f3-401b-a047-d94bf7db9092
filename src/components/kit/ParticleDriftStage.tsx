@@ -117,7 +117,13 @@ export default function ParticleDriftStage({ variant = "drift", set: custom, cla
     const small = !matchMedia("(min-width: 880px)").matches;
     const N = driftCount();
 
-    const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: false, powerPreference: "high-performance" });
+    let renderer: THREE.WebGLRenderer;
+    try {
+      renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: false, powerPreference: "high-performance" });
+    } catch (e) {
+      console.warn("ParticleDriftStage WebGL renderer creation skipped:", e);
+      return;
+    }
     renderer.setPixelRatio(Math.min(devicePixelRatio, small ? 1.5 : 2));
     const scene = new THREE.Scene();
     const camera = new THREE.PerspectiveCamera(38, 1, 0.1, 100);

@@ -406,7 +406,12 @@ export default function ParticleBlock({ role, delay = 0, fallback = "earth", fit
 
     const start = () => {
       if (renderer || disposed) return;
-      renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: false, powerPreference: "high-performance" });
+      try {
+        renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: false, powerPreference: "high-performance" });
+      } catch (e) {
+        console.warn("ParticleBlock WebGL renderer creation skipped:", e);
+        return;
+      }
       renderer.setPixelRatio(Math.min(devicePixelRatio, 1.25));
       u.uPR.value = renderer.getPixelRatio();
       readColors();
