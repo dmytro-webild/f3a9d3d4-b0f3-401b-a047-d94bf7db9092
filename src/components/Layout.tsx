@@ -1,8 +1,9 @@
 import { useState, useEffect } from "react";
-import { Outlet } from "react-router-dom";
+import { Outlet, useNavigate } from "react-router-dom";
 import NavbarHudCorners from "@/components/navbars/NavbarHudCorners";
 import FooterHorizonMark from "@/components/sections/footer/FooterHorizonMark";
 import LegalModal from "@/components/modals/LegalModal";
+import ConsentBanner from "@/components/modals/ConsentBanner";
 import {
   trackAdVisitor,
   trackLiveDemoInteraction,
@@ -13,6 +14,7 @@ import {
 
 export default function Layout() {
   const [legalType, setLegalType] = useState<"privacy" | "terms" | null>(null);
+  const navigate = useNavigate();
 
   useEffect(() => {
     trackAdVisitor();
@@ -32,15 +34,21 @@ export default function Layout() {
       const rawHref = anchor.getAttribute("href") || "";
       const dmd = anchor.getAttribute("data-dmd") || "";
 
+      if (rawHref === "#consent-controls" || rawHref === "#consent") {
+        e.preventDefault();
+        window.dispatchEvent(new Event("digimade-open-consent-banner"));
+        return;
+      }
+
       if (rawHref === "#privacy") {
         e.preventDefault();
-        setLegalType("privacy");
+        navigate("/privacy");
         return;
       }
 
       if (rawHref === "#terms") {
         e.preventDefault();
-        setLegalType("terms");
+        navigate("/terms");
         return;
       }
 
@@ -64,7 +72,7 @@ export default function Layout() {
 
     document.addEventListener("click", handleGlobalClick, true);
     return () => document.removeEventListener("click", handleGlobalClick, true);
-  }, []);
+  }, [navigate]);
 
   return (
     <div className="relative isolate min-h-svh flex flex-col bg-background text-foreground" data-button="default" data-card="filled" data-pattern="none">
@@ -113,6 +121,8 @@ export default function Layout() {
         <Outlet />
       </main>
 
+      <ConsentBanner />
+
       <LegalModal
         isOpen={legalType !== null}
         type={legalType}
@@ -132,11 +142,15 @@ export default function Layout() {
           legal={[
             {
               text: "Privacy Policy",
-              href: "#privacy"
+              href: "/privacy"
             },
             {
               text: "Terms of Service",
-              href: "#terms"
+              href: "/terms"
+            },
+            {
+              text: "Consent Controls",
+              href: "#consent-controls"
             }
           ]}
           columns={[
