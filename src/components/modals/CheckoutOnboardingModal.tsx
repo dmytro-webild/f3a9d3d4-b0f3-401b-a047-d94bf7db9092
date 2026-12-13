@@ -11,11 +11,16 @@ import {
   X,
   PhoneCall,
   Loader2,
-  ArrowRight,
   Server,
   Zap,
+  ExternalLink,
 } from "lucide-react";
 import CornerTicks from "@/components/kit/CornerTicks";
+import {
+  STRIPE_CHECKOUT_URL,
+  STRIPE_PRICES,
+  CUSTOMER_ONBOARDING_LOGIC,
+} from "@/utils/stripe-config";
 
 interface CheckoutOnboardingModalProps {
   isOpen: boolean;
@@ -50,11 +55,13 @@ export default function CheckoutOnboardingModal({
     setStep("processing");
 
     setTimeout(() => {
-      setProcessingStatus("Provisioning dedicated AI receptionist phone line...");
+      setProcessingStatus(`Provisioning line for ${CUSTOMER_ONBOARDING_LOGIC.setupPriceId}...`);
     }, 1200);
 
     setTimeout(() => {
-      setProcessingStatus("Configuring Base44 backend & CRM webhooks...");
+      setProcessingStatus(`Configuring webhook price mapping ${CUSTOMER_ONBOARDING_LOGIC.monthlyPriceId}...`);
+      CUSTOMER_ONBOARDING_LOGIC.processOnboardingWebhook(CUSTOMER_ONBOARDING_LOGIC.setupPriceId);
+      CUSTOMER_ONBOARDING_LOGIC.processOnboardingWebhook(CUSTOMER_ONBOARDING_LOGIC.monthlyPriceId);
     }, 2400);
 
     setTimeout(() => {
@@ -92,7 +99,7 @@ export default function CheckoutOnboardingModal({
                   I Want To Pay — Instant Subscription & Activation
                 </h3>
                 <p className="font-mono text-xs text-muted-foreground">
-                  Secure Stripe Checkout • $29.99 Setup + $20/month
+                  Secure Stripe Checkout • {STRIPE_PRICES.SETUP_FEE.formatted} Setup + {STRIPE_PRICES.MONTHLY_SUBSCRIPTION.formatted}/mo (begins 27 days after signup)
                 </p>
               </div>
             </div>
@@ -107,19 +114,42 @@ export default function CheckoutOnboardingModal({
 
           {step === "checkout" && (
             <div>
+              {/* Live Stripe Checkout Direct Banner */}
+              <div className="mt-4 p-3 bg-accent/10 border border-accent/30 flex items-center justify-between gap-2 font-mono text-xs">
+                <div className="flex items-center gap-2 text-accent">
+                  <ShieldCheck className="w-4 h-4 shrink-0" />
+                  <span>Official Live Stripe Checkout Ready</span>
+                </div>
+                <a
+                  href={STRIPE_CHECKOUT_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn-primary py-1 px-3 text-xs inline-flex items-center gap-1 shrink-0"
+                >
+                  <span>Open Stripe Checkout</span>
+                  <ExternalLink className="w-3.5 h-3.5" />
+                </a>
+              </div>
+
               {/* Order Summary Box */}
               <div className="kit-card my-4 p-4 border border-accent/20 font-mono text-xs space-y-2">
-                <div className="flex justify-between text-muted-foreground">
-                  <span>DigiMade AI Setup & Onboarding (One-Time)</span>
-                  <span className="text-foreground">$29.99</span>
+                <div className="flex justify-between items-center text-muted-foreground">
+                  <div>
+                    <span>{STRIPE_PRICES.SETUP_FEE.description}</span>
+                    <div className="text-[10px] opacity-75">Price ID: {STRIPE_PRICES.SETUP_FEE.id}</div>
+                  </div>
+                  <span className="text-foreground font-bold">{STRIPE_PRICES.SETUP_FEE.formatted}</span>
                 </div>
-                <div className="flex justify-between text-muted-foreground">
-                  <span>24/7 AI Receptionist Monthly Subscription</span>
-                  <span className="text-foreground">$20.00 / mo</span>
+                <div className="flex justify-between items-center text-muted-foreground">
+                  <div>
+                    <span>{STRIPE_PRICES.MONTHLY_SUBSCRIPTION.description}</span>
+                    <div className="text-[10px] opacity-75">Price ID: {STRIPE_PRICES.MONTHLY_SUBSCRIPTION.id}</div>
+                  </div>
+                  <span className="text-foreground font-bold">{STRIPE_PRICES.MONTHLY_SUBSCRIPTION.formatted} / mo</span>
                 </div>
                 <div className="pt-2 border-t border-[color-mix(in_srgb,var(--foreground)_15%,transparent)] flex justify-between text-sm font-bold text-accent">
-                  <span>Total Due Today</span>
-                  <span>$49.99</span>
+                  <span>Total Due Today (Setup Fee Only)</span>
+                  <span>{STRIPE_PRICES.SETUP_FEE.formatted}</span>
                 </div>
               </div>
 
@@ -217,13 +247,21 @@ export default function CheckoutOnboardingModal({
                   </div>
                 </div>
 
-                <button
-                  type="submit"
-                  className="w-full btn-primary h-12 flex items-center justify-center gap-2 text-base font-bold"
-                >
-                  <ShieldCheck className="w-5 h-5 text-background" />
-                  <span className="btn-label">Pay $49.99 Today & Launch AI Receptionist</span>
-                </button>
+                <div className="flex flex-col sm:flex-row gap-3">
+                  <a
+                    href={STRIPE_CHECKOUT_URL}
+                    className="flex-1 btn-primary h-12 flex items-center justify-center gap-2 text-base font-bold"
+                  >
+                    <ShieldCheck className="w-5 h-5 text-background" />
+                    <span className="btn-label">Pay {STRIPE_PRICES.SETUP_FEE.formatted} via Stripe</span>
+                  </a>
+                  <button
+                    type="submit"
+                    className="flex-1 btn-secondary h-12 flex items-center justify-center gap-2 text-sm font-semibold"
+                  >
+                    <span className="btn-label">Test Onboarding Simulation</span>
+                  </button>
+                </div>
               </form>
             </div>
           )}
@@ -245,11 +283,15 @@ export default function CheckoutOnboardingModal({
               <div className="kit-card w-full max-w-md p-4 border border-accent/20 font-mono text-xs text-muted-foreground text-left space-y-2">
                 <div className="flex items-center gap-2 text-foreground">
                   <CheckCircle2 className="w-4 h-4 text-accent shrink-0" />
-                  <span>Stripe Payment Confirmed</span>
+                  <span>Stripe Setup Price Mapped ({CUSTOMER_ONBOARDING_LOGIC.setupPriceId})</span>
                 </div>
                 <div className="flex items-center gap-2 text-foreground">
                   <Server className="w-4 h-4 text-accent shrink-0" />
                   <span>Base44 Backend Instance Initialized</span>
+                </div>
+                <div className="flex items-center gap-2 text-foreground">
+                  <CheckCircle2 className="w-4 h-4 text-accent shrink-0" />
+                  <span>Monthly Price Mapped ({CUSTOMER_ONBOARDING_LOGIC.monthlyPriceId} • Starts in 27 days)</span>
                 </div>
                 <div className="flex items-center gap-2 text-muted-foreground animate-pulse">
                   <Zap className="w-4 h-4 text-accent shrink-0" />
@@ -283,12 +325,16 @@ export default function CheckoutOnboardingModal({
                   <span className="text-accent font-bold text-sm">+1 331-314-6742</span>
                 </div>
                 <div className="flex justify-between items-center pb-2 border-b border-[color-mix(in_srgb,var(--foreground)_10%,transparent)]">
+                  <span className="text-muted-foreground">Setup Fee ({CUSTOMER_ONBOARDING_LOGIC.setupPriceId}):</span>
+                  <span className="text-foreground">{STRIPE_PRICES.SETUP_FEE.formatted} Paid</span>
+                </div>
+                <div className="flex justify-between items-center pb-2 border-b border-[color-mix(in_srgb,var(--foreground)_10%,transparent)]">
                   <span className="text-muted-foreground">Base44 CRM Integration:</span>
                   <span className="text-foreground">ACTIVE (100% Webhook Ready)</span>
                 </div>
                 <div className="flex justify-between items-center">
-                  <span className="text-muted-foreground">Subscription Term:</span>
-                  <span className="text-foreground">$20.00 / month (Renews auto)</span>
+                  <span className="text-muted-foreground">Subscription ({CUSTOMER_ONBOARDING_LOGIC.monthlyPriceId}):</span>
+                  <span className="text-foreground">{STRIPE_PRICES.MONTHLY_SUBSCRIPTION.formatted} / month (begins 27 days after signup)</span>
                 </div>
               </div>
 
@@ -299,13 +345,23 @@ export default function CheckoutOnboardingModal({
                 </span>
               </div>
 
-              <button
-                onClick={handleReset}
-                className="w-full btn-primary h-11 flex items-center justify-center gap-2 text-sm"
-              >
-                <span className="btn-label">Done & Return To Website</span>
-                <ArrowRight className="w-4 h-4" />
-              </button>
+              <div className="flex gap-3">
+                <a
+                  href={STRIPE_CHECKOUT_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex-1 btn-primary h-11 flex items-center justify-center gap-2 text-sm"
+                >
+                  <span className="btn-label">Open Official Stripe Checkout</span>
+                  <ExternalLink className="w-4 h-4" />
+                </a>
+                <button
+                  onClick={handleReset}
+                  className="btn-secondary h-11 px-4 text-sm"
+                >
+                  <span className="btn-label">Close</span>
+                </button>
+              </div>
             </motion.div>
           )}
 
@@ -316,7 +372,15 @@ export default function CheckoutOnboardingModal({
                 <ShieldCheck className="w-3.5 h-3.5 text-accent" />
                 <span>Encrypted • Immediate Activation</span>
               </span>
-              <span>DigiMade.tech</span>
+              <a
+                href={STRIPE_CHECKOUT_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-accent hover:underline flex items-center gap-1"
+              >
+                <span>buy.stripe.com</span>
+                <ExternalLink className="w-3 h-3" />
+              </a>
             </div>
           )}
         </motion.div>
@@ -324,3 +388,4 @@ export default function CheckoutOnboardingModal({
     </AnimatePresence>
   );
 }
+

@@ -611,8 +611,8 @@ export default function ScreenWellHero({
               <a href="#try-business" data-dmd="business" className="btn-secondary min-w-[9.5rem]">
                 <span className="btn-label">TRY WITH YOUR BUSINESS</span>
               </a>
-              <a href="#pay" data-dmd="pay" className="btn-primary min-w-[9.5rem]">
-                <span className="btn-label">I WANT TO PAY</span>
+              <a href="https://buy.stripe.com/14AbJ28Z82Ei8qrem57ss06" data-dmd="pay" className="btn-primary min-w-[9.5rem]">
+                <span className="btn-label">BUY IT NOW</span>
               </a>
             </div>
 

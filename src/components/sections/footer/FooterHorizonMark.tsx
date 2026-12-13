@@ -109,7 +109,7 @@ const FooterHorizonMark = ({
                     <a
                       key={itemIndex}
                       href={item.href}
-                      data-dmd={item.href === "#try-live" ? "live" : item.href === "#try-business" ? "business" : item.href === "#pay" ? "pay" : undefined}
+                      data-dmd={item.href === "#try-live" ? "live" : item.href === "#try-business" ? "business" : (item.href === "#pay" || item.href?.includes("stripe")) ? "pay" : undefined}
                       className="w-fit text-[length:var(--text-small)] uppercase transition-opacity duration-300 hover:opacity-70 [overflow-wrap:anywhere]"
                     >
                       {item.text}

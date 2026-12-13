@@ -14,6 +14,7 @@ import {
   Zap,
 } from "lucide-react";
 import CornerTicks from "@/components/kit/CornerTicks";
+import { STRIPE_CHECKOUT_URL } from "@/utils/stripe-config";
 
 interface TryLiveModalProps {
   isOpen: boolean;
@@ -53,7 +54,6 @@ export default function TryLiveModal({
   isOpen,
   onClose,
   onOpenBusinessTrial,
-  onOpenCheckout,
 }: TryLiveModalProps) {
   const [callActive, setCallActive] = useState<boolean>(true);
   const [messages, setMessages] = useState<Message[]>([
@@ -343,18 +343,14 @@ export default function TryLiveModal({
                   <span className="btn-label">Try With Your Business</span>
                 </button>
               )}
-              {onOpenCheckout && (
-                <button
-                  type="button"
-                  onClick={() => {
-                    onClose();
-                    onOpenCheckout();
-                  }}
-                  className="btn-primary text-xs h-9 flex-1 sm:flex-initial"
-                >
-                  <span className="btn-label">I Want To Pay ($20/mo)</span>
-                </button>
-              )}
+              <a
+                href={STRIPE_CHECKOUT_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn-primary text-xs h-9 flex-1 sm:flex-initial inline-flex items-center justify-center"
+              >
+                <span className="btn-label">I Want To Pay ($29.99 Setup + $20/mo)</span>
+              </a>
             </div>
           </div>
         </motion.div>

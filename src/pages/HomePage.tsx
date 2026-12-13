@@ -116,8 +116,8 @@ export default function HomePage() {
           setupFee="$29.99"
           monthlyFee="$20"
           primaryButton={{
-            text: "I WANT TO PAY",
-            href: "#pay"
+            text: "BUY IT NOW",
+            href: "https://buy.stripe.com/14AbJ28Z82Ei8qrem57ss06"
           }}
           secondaryButton={{
             text: "TRY IT LIVE",
@@ -176,8 +176,8 @@ export default function HomePage() {
             href: "#try-live"
           }}
           secondaryButton={{
-            text: "I WANT TO PAY",
-            href: "#pay"
+            text: "BUY IT NOW",
+            href: "https://buy.stripe.com/14AbJ28Z82Ei8qrem57ss06"
           }}
         />
       </div>

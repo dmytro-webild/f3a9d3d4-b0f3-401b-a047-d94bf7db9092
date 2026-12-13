@@ -12,19 +12,19 @@ import {
   Database,
 } from "lucide-react";
 import CornerTicks from "@/components/kit/CornerTicks";
+import { STRIPE_CHECKOUT_URL } from "@/utils/stripe-config";
 
 interface BusinessTrialModalProps {
   isOpen: boolean;
   onClose: () => void;
   onOpenLiveDemo: () => void;
-  onOpenCheckout: () => void;
+  onOpenCheckout?: () => void;
 }
 
 export default function BusinessTrialModal({
   isOpen,
   onClose,
   onOpenLiveDemo,
-  onOpenCheckout,
 }: BusinessTrialModalProps) {
   const [businessName, setBusinessName] = useState<string>("Apex Plumbing & Heating");
   const [industry, setIndustry] = useState<string>("HVAC & Plumbing");
@@ -212,17 +212,15 @@ export default function BusinessTrialModal({
                   <span className="btn-label">Launch Live Call Test</span>
                 </button>
 
-                <button
-                  type="button"
-                  onClick={() => {
-                    onClose();
-                    onOpenCheckout();
-                  }}
+                <a
+                  href={STRIPE_CHECKOUT_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
                   className="btn-primary h-8 px-3 text-xs flex items-center gap-1.5"
                 >
-                  <span className="btn-label">Deploy Production ($20/mo)</span>
+                  <span className="btn-label">Deploy Production ($29.99 Setup + $20/mo)</span>
                   <ArrowRight className="w-3.5 h-3.5" />
-                </button>
+                </a>
               </div>
             </motion.div>
           )}
@@ -230,16 +228,15 @@ export default function BusinessTrialModal({
           {/* Footer */}
           <div className="pt-4 border-t border-[color-mix(in_srgb,var(--foreground)_15%,transparent)] flex items-center justify-between text-xs text-muted-foreground font-mono">
             <span>DigiMade.tech • Self-Service Onboarding</span>
-            <button
-              onClick={() => {
-                onClose();
-                onOpenCheckout();
-              }}
+            <a
+              href={STRIPE_CHECKOUT_URL}
+              target="_blank"
+              rel="noopener noreferrer"
               className="text-accent hover:underline flex items-center gap-1"
             >
-              <span>Skip to Pricing & Checkout</span>
+              <span>Skip to Stripe Checkout</span>
               <ArrowRight className="w-3.5 h-3.5" />
-            </button>
+            </a>
           </div>
         </motion.div>
       </div>

@@ -78,7 +78,7 @@ const AboutSurveyNote = ({
           {primaryButton && (
             <a
               href={primaryButton.href}
-              data-dmd={primaryButton.href === "#try-live" ? "live" : primaryButton.href === "#try-business" ? "business" : primaryButton.href === "#pay" ? "pay" : undefined}
+              data-dmd={primaryButton.href === "#try-live" ? "live" : primaryButton.href === "#try-business" ? "business" : (primaryButton.href === "#pay" || primaryButton.href?.includes("stripe")) ? "pay" : undefined}
               className="btn-link self-start lg:self-end"
             >
               <p>{primaryButton.text}</p>

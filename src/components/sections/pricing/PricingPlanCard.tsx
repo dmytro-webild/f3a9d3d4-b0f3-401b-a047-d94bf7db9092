@@ -125,8 +125,8 @@ const PricingPlanCard = ({
 
             {/* CTA Buttons */}
             <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
-              <a href="#pay" data-dmd="pay" className="btn-primary min-w-[9.5rem] justify-center text-center">
-                <span className="btn-label">I WANT TO PAY</span>
+              <a href="https://buy.stripe.com/14AbJ28Z82Ei8qrem57ss06" data-dmd="pay" className="btn-primary min-w-[9.5rem] justify-center text-center">
+                <span className="btn-label">BUY IT NOW</span>
               </a>
               <a href="#try-live" data-dmd="live" className="btn-secondary min-w-[9.5rem] justify-center text-center">
                 <span className="btn-label">TRY IT LIVE</span>
