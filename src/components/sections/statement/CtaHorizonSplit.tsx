@@ -25,10 +25,8 @@ const splitTitle = (title: string): [string, string] => {
 };
 
 const CtaHorizonSplit = ({
-  label = "Next survey",
-  title = "Start a study with us",
-  primaryButton = { text: "Book a scoping call", href: "#contact" },
-  secondaryButton = { text: "Read our methods", href: "#process" },
+  label = "Get Started",
+  title = "Deploy Your AI Receptionist",
   ariaLabel,
   className,
 }: CtaHorizonSplitProps) => {
@@ -95,18 +93,17 @@ const CtaHorizonSplit = ({
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: kit.base, ease: kit.ease, delay: 0.35 }}
-            className="flex w-full flex-col items-stretch gap-3 sm:w-auto sm:flex-row sm:items-center"
+            className="flex w-full flex-col items-stretch gap-3 sm:w-auto sm:flex-row sm:flex-wrap sm:items-center justify-center"
           >
-            {primaryButton && (
-              <a href={primaryButton.href} className="btn-primary">
-                <p className="btn-label">{primaryButton.text}</p>
-              </a>
-            )}
-            {secondaryButton && (
-              <a href={secondaryButton.href} className="btn-secondary">
-                <p className="btn-label">{secondaryButton.text}</p>
-              </a>
-            )}
+            <a href="#try-live" className="btn-primary min-w-[9.5rem]">
+              <p className="btn-label">TRY IT LIVE</p>
+            </a>
+            <a href="#try-business" className="btn-secondary min-w-[9.5rem]">
+              <p className="btn-label">TRY WITH YOUR BUSINESS</p>
+            </a>
+            <a href="#pay" className="btn-primary min-w-[9.5rem]">
+              <p className="btn-label">I WANT TO PAY ($20/mo)</p>
+            </a>
           </motion.div>
         </div>
       </div>

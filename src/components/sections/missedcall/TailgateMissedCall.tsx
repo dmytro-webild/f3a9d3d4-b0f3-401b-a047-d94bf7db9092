@@ -36,10 +36,6 @@ export default function TailgateMissedCall({
   label = "REALITY RECAP // 9:16 35MM CINEMATIC SCENE",
   title = "The $5,000 Missed Call on the Tailgate",
   subtitle = "Golden hour on the job site. Sawdust, a tape measure, cold coffee. The phone rings from a homeowner looking to hire — nobody picks up. DigiMade AI turns missed calls into signed contracts 24/7.",
-  primaryButtonText = "Deploy DigiMade AI ($29.99 setup)",
-  primaryButtonHref = "#pricing",
-  secondaryButtonText = "Call +1 331-314-6742",
-  secondaryButtonHref = "tel:+13313146742",
   ariaLabel,
   className,
 }: TailgateMissedCallProps) {
@@ -658,20 +654,19 @@ export default function TailgateMissedCall({
               </h4>
 
               <p className="text-[length:var(--text-body)] text-muted-foreground">
-                While you are on the roof or under the hood, DigiMade greets callers with natural human warmth, schedules consultations, and logs leads directly to your CRM.
+                While you are on the roof or under the hood, DigiMade greets callers with natural human warmth, answers caller inquiries, captures job details, and logs leads directly to your CRM.
               </p>
 
-              <div className="pt-2 flex flex-col sm:flex-row gap-3">
-                {primaryButtonText && (
-                  <a href={primaryButtonHref} className="btn-primary min-w-[10rem] justify-center text-center">
-                    <span className="btn-label">{primaryButtonText}</span>
-                  </a>
-                )}
-                {secondaryButtonText && (
-                  <a href={secondaryButtonHref} className="btn-secondary min-w-[10rem] justify-center text-center">
-                    <span className="btn-label">{secondaryButtonText}</span>
-                  </a>
-                )}
+              <div className="pt-2 flex flex-col sm:flex-row flex-wrap gap-3">
+                <a href="#try-live" className="btn-primary min-w-[9.5rem] justify-center text-center">
+                  <span className="btn-label">TRY IT LIVE</span>
+                </a>
+                <a href="#try-business" className="btn-secondary min-w-[9.5rem] justify-center text-center">
+                  <span className="btn-label">TRY WITH YOUR BUSINESS</span>
+                </a>
+                <a href="#pay" className="btn-primary min-w-[9.5rem] justify-center text-center">
+                  <span className="btn-label">I WANT TO PAY</span>
+                </a>
               </div>
             </motion.div>
           </div>

@@ -24,13 +24,14 @@ const NavbarHudCorners = ({
   brand = "Digimade.tech",
   logoSrc,
   navItems = [
+    { name: "TRY IT LIVE", href: "#try-live" },
+    { name: "TRY WITH BUSINESS", href: "#try-business" },
+    { name: "I WANT TO PAY ($20/mo)", href: "#pay" },
+    { name: "Missed Call", href: "#missed-call" },
     { name: "Platform", href: "#about" },
-    { name: "Features", href: "#gallery" },
     { name: "Pricing", href: "#pricing" },
     { name: "FAQ", href: "#faq" },
-    { name: "Contact", href: "#cta" },
   ],
-  primaryButton = { text: "Book Demo", href: "#cta" },
   contactLink = { text: "hello@digimade.tech", href: "mailto:hello@digimade.tech" },
   menuText = "Menu",
   closeText = "Close",
@@ -70,11 +71,15 @@ const NavbarHudCorners = ({
           </a>
 
           <div className="flex shrink-0 items-center gap-[0.5rem]">
-            {primaryButton && (
-              <a href={primaryButton.href} className="btn-primary hidden h-[2.75rem] sm:inline-flex">
-                <p className="btn-label">{primaryButton.text}</p>
-              </a>
-            )}
+            <a href="#try-live" className="btn-primary hidden h-[2.75rem] md:inline-flex">
+              <p className="btn-label">TRY IT LIVE</p>
+            </a>
+            <a href="#try-business" className="btn-secondary hidden h-[2.75rem] lg:inline-flex">
+              <p className="btn-label">TRY WITH BUSINESS</p>
+            </a>
+            <a href="#pay" className="btn-primary hidden h-[2.75rem] sm:inline-flex">
+              <p className="btn-label">I WANT TO PAY</p>
+            </a>
             <button
               type="button"
               aria-expanded={open}
