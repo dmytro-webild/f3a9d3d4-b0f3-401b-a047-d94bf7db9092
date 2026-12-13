@@ -63,7 +63,7 @@ export default function LegalModal({ isOpen, type, onClose }: LegalModalProps) {
             {type === "privacy" ? (
               <>
                 <p>
-                  At DigiMade.tech, we prioritize your privacy and the confidentiality of your customer call data. This Privacy Policy describes how we collect, use, and protect information across our AI receptionist platform and Base44 CRM integration.
+                  At DigiMade.tech, we prioritize your privacy and the confidentiality of your customer call data. This Privacy Policy describes how we collect, use, and protect information across our AI receptionist platform, Google Ads conversion tags (AW-18581800124), Google Analytics (565332136), Stripe checkout, and Base44 CRM integration.
                 </p>
                 <h4 className="font-bold text-foreground text-sm font-[family-name:var(--font-heading)]">1. Data Collection & Processing</h4>
                 <p>
@@ -73,10 +73,19 @@ export default function LegalModal({ isOpen, type, onClose }: LegalModalProps) {
                 <p>
                   All audio streams and data payloads are protected using 256-bit TLS/SSL bank-level encryption. Access logs and transcriptions are stored securely with strict role-based access controls.
                 </p>
-                <h4 className="font-bold text-foreground text-sm font-[family-name:var(--font-heading)]">3. Data Retention</h4>
+                <h4 className="font-bold text-foreground text-sm font-[family-name:var(--font-heading)]">3. Data Retention & Consent Controls</h4>
                 <p>
-                  Call logs and transcript records are retained only as long as necessary to fulfill service agreements or as configured within your Base44 backend settings. You can request complete deletion of your records at any time.
+                  Call logs and transcript records are retained only as long as necessary to fulfill service agreements or as configured within your Base44 backend settings. You can manage tracking preferences or request complete data deletion at any time.
                 </p>
+                <div className="pt-2">
+                  <a
+                    href="/privacy"
+                    onClick={onClose}
+                    className="inline-flex items-center gap-1 text-accent underline font-semibold text-xs hover:opacity-80 transition-opacity"
+                  >
+                    View Full Privacy Policy Page & Interactive Consent Controls →
+                  </a>
+                </div>
               </>
             ) : (
               <>

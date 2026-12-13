@@ -2,6 +2,8 @@
 // Google Ads Tag: AW-18581800124
 // Base44 Webhook Endpoint: https://superagent-055af08a.base44.app/functions/digimadeWebCall
 
+import { getConsentSettings } from "./consent";
+
 export const GA_MEASUREMENT_ID = "565332136";
 export const GOOGLE_ADS_TAG = "AW-18581800124";
 export const BASE44_WEBHOOK_URL = "https://superagent-055af08a.base44.app/functions/digimadeWebCall";
@@ -119,30 +121,35 @@ async function sendBase44Event(payload: Record<string, unknown>): Promise<void> 
 }
 
 /**
- * Track ad visitors on page load (without duplicate calls).
+ * Track ad visitors on page load (without duplicate calls), respecting user consent choices.
  */
 export function trackAdVisitor(): void {
   if (typeof window === "undefined") return;
 
   const campaign = captureAndStoreCampaignParams();
   const visitorKey = "digimade_visitor_tracked";
+  const consent = getConsentSettings();
 
   if (!sessionStorage.getItem(visitorKey)) {
     sessionStorage.setItem(visitorKey, "true");
 
-    // Track in Google Tag / gtag
+    // Track in Google Tag / gtag if consent granted
     if (window.gtag) {
-      window.gtag("event", "page_view", {
-        send_to: GOOGLE_ADS_TAG,
-        gclid: campaign.gclid,
-      });
-      window.gtag("event", "page_view", {
-        send_to: GA_MEASUREMENT_ID,
-        gclid: campaign.gclid,
-      });
+      if (consent.advertising) {
+        window.gtag("event", "page_view", {
+          send_to: GOOGLE_ADS_TAG,
+          gclid: campaign.gclid,
+        });
+      }
+      if (consent.analytics) {
+        window.gtag("event", "page_view", {
+          send_to: GA_MEASUREMENT_ID,
+          gclid: campaign.gclid,
+        });
+      }
     }
 
-    // Coordinate with Base44
+    // Coordinate operational event with Base44
     sendBase44Event({
       source: "digimade.tech/visitor",
       event: "ad_visitor",
@@ -152,26 +159,31 @@ export function trackAdVisitor(): void {
 }
 
 /**
- * Track live demo interactions (TRY IT LIVE / TRY WITH BUSINESS).
+ * Track live demo interactions (TRY IT LIVE / TRY WITH BUSINESS), respecting consent choices.
  */
 export function trackLiveDemoInteraction(mode: "live" | "business"): void {
   if (typeof window === "undefined") return;
 
   const campaign = captureAndStoreCampaignParams();
+  const consent = getConsentSettings();
 
-  // Send Google Analytics & Ads Event
+  // Send Google Analytics & Ads Event if permitted
   if (window.gtag) {
-    window.gtag("event", "live_demo_interaction", {
-      event_category: "Engagement",
-      event_label: mode,
-      gclid: campaign.gclid,
-      send_to: GOOGLE_ADS_TAG,
-    });
-    window.gtag("event", "live_demo_interaction", {
-      event_category: "Engagement",
-      event_label: mode,
-      send_to: GA_MEASUREMENT_ID,
-    });
+    if (consent.advertising) {
+      window.gtag("event", "live_demo_interaction", {
+        event_category: "Engagement",
+        event_label: mode,
+        gclid: campaign.gclid,
+        send_to: GOOGLE_ADS_TAG,
+      });
+    }
+    if (consent.analytics) {
+      window.gtag("event", "live_demo_interaction", {
+        event_category: "Engagement",
+        event_label: mode,
+        send_to: GA_MEASUREMENT_ID,
+      });
+    }
   }
 
   // Coordinate with Base44
@@ -189,20 +201,25 @@ export function trackCheckoutInitiation(): void {
   if (typeof window === "undefined") return;
 
   const campaign = captureAndStoreCampaignParams();
+  const consent = getConsentSettings();
 
-  // Fire Google Ads & GA begin_checkout event
+  // Fire Google Ads & GA begin_checkout event if permitted
   if (window.gtag) {
-    window.gtag("event", "begin_checkout", {
-      send_to: GOOGLE_ADS_TAG,
-      value: 29.99,
-      currency: "USD",
-      gclid: campaign.gclid,
-    });
-    window.gtag("event", "begin_checkout", {
-      send_to: GA_MEASUREMENT_ID,
-      value: 29.99,
-      currency: "USD",
-    });
+    if (consent.advertising) {
+      window.gtag("event", "begin_checkout", {
+        send_to: GOOGLE_ADS_TAG,
+        value: 29.99,
+        currency: "USD",
+        gclid: campaign.gclid,
+      });
+    }
+    if (consent.analytics) {
+      window.gtag("event", "begin_checkout", {
+        send_to: GA_MEASUREMENT_ID,
+        value: 29.99,
+        currency: "USD",
+      });
+    }
   }
 
   // Coordinate with Base44
@@ -228,21 +245,26 @@ export function trackVerifiedPurchase(transactionId: string, value: number = 29.
 
   sessionStorage.setItem(dedupeKey, "true");
   const campaign = captureAndStoreCampaignParams();
+  const consent = getConsentSettings();
 
-  // Google Ads Purchase Conversion Event
+  // Google Ads Purchase Conversion Event if permitted
   if (window.gtag) {
-    window.gtag("event", "conversion", {
-      send_to: `${GOOGLE_ADS_TAG}/conversion`,
-      value: value,
-      currency: "USD",
-      transaction_id: transactionId,
-    });
-    window.gtag("event", "purchase", {
-      send_to: GA_MEASUREMENT_ID,
-      transaction_id: transactionId,
-      value: value,
-      currency: "USD",
-    });
+    if (consent.advertising) {
+      window.gtag("event", "conversion", {
+        send_to: `${GOOGLE_ADS_TAG}/conversion`,
+        value: value,
+        currency: "USD",
+        transaction_id: transactionId,
+      });
+    }
+    if (consent.analytics) {
+      window.gtag("event", "purchase", {
+        send_to: GA_MEASUREMENT_ID,
+        transaction_id: transactionId,
+        value: value,
+        currency: "USD",
+      });
+    }
   }
 
   // Base44 Verified Purchase Sync
