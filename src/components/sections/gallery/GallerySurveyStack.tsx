@@ -125,7 +125,11 @@ const GallerySurveyStack = ({
             </motion.div>
           </div>
           {linkButton && (
-            <a href={linkButton.href} className="btn-link self-start lg:self-end">
+            <a
+              href={linkButton.href}
+              data-dmd={linkButton.href === "#try-live" ? "live" : linkButton.href === "#try-business" ? "business" : linkButton.href === "#pay" ? "pay" : undefined}
+              className="btn-link self-start lg:self-end"
+            >
               <p>{linkButton.text}</p>
               <p aria-hidden="true">→</p>
             </a>

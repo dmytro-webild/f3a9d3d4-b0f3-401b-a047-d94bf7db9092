@@ -76,7 +76,11 @@ const AboutSurveyNote = ({
             </motion.div>
           </div>
           {primaryButton && (
-            <a href={primaryButton.href} className="btn-link self-start lg:self-end">
+            <a
+              href={primaryButton.href}
+              data-dmd={primaryButton.href === "#try-live" ? "live" : primaryButton.href === "#try-business" ? "business" : primaryButton.href === "#pay" ? "pay" : undefined}
+              className="btn-link self-start lg:self-end"
+            >
               <p>{primaryButton.text}</p>
               <p aria-hidden="true">&rarr;</p>
             </a>

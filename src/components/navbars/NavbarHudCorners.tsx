@@ -71,13 +71,13 @@ const NavbarHudCorners = ({
           </a>
 
           <div className="flex shrink-0 items-center gap-[0.5rem]">
-            <a href="#try-live" className="btn-primary hidden h-[2.75rem] md:inline-flex">
+            <a href="#try-live" data-dmd="live" className="btn-primary hidden h-[2.75rem] md:inline-flex">
               <p className="btn-label">TRY IT LIVE</p>
             </a>
-            <a href="#try-business" className="btn-secondary hidden h-[2.75rem] lg:inline-flex">
+            <a href="#try-business" data-dmd="business" className="btn-secondary hidden h-[2.75rem] lg:inline-flex">
               <p className="btn-label">TRY WITH BUSINESS</p>
             </a>
-            <a href="#pay" className="btn-primary hidden h-[2.75rem] sm:inline-flex">
+            <a href="#pay" data-dmd="pay" className="btn-primary hidden h-[2.75rem] sm:inline-flex">
               <p className="btn-label">I WANT TO PAY</p>
             </a>
             <button
@@ -116,6 +116,7 @@ const NavbarHudCorners = ({
                 <li key={`${i}-${item.href}`} className="overflow-hidden pb-[0.15em] -mb-[0.15em]">
                   <motion.a
                     href={item.href}
+                    data-dmd={item.href === "#try-live" ? "live" : item.href === "#try-business" ? "business" : item.href === "#pay" ? "pay" : undefined}
                     onClick={() => setOpen(false)}
                     initial={reduce ? false : { x: i % 2 ? "12vw" : "-12vw", opacity: 0 }}
                     animate={{ x: "0vw", opacity: 1 }}

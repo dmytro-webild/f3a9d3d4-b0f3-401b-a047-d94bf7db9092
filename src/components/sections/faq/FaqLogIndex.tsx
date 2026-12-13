@@ -60,7 +60,11 @@ const FaqLogIndex = ({ label = "Questions", title = "Before we start", button, i
               </h2>
             )}
             {button && (
-              <a href={button.href} className="btn-link self-start">
+              <a
+                href={button.href}
+                data-dmd={button.href === "#try-live" ? "live" : button.href === "#try-business" ? "business" : button.href === "#pay" ? "pay" : undefined}
+                className="btn-link self-start"
+              >
                 {button.text}
                 <svg aria-hidden="true" viewBox="0 0 16 16" className="size-[0.875rem]" fill="none" stroke="currentColor" strokeWidth="1.25">
                   <path d="M2 8h12M9 3l5 5-5 5" />

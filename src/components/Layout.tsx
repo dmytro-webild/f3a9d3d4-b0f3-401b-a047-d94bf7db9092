@@ -2,15 +2,9 @@ import { useState, useEffect } from "react";
 import { Outlet } from "react-router-dom";
 import NavbarHudCorners from "@/components/navbars/NavbarHudCorners";
 import FooterHorizonMark from "@/components/sections/footer/FooterHorizonMark";
-import TryLiveModal from "@/components/modals/TryLiveModal";
-import BusinessTrialModal from "@/components/modals/BusinessTrialModal";
-import CheckoutOnboardingModal from "@/components/modals/CheckoutOnboardingModal";
 import LegalModal from "@/components/modals/LegalModal";
 
 export default function Layout() {
-  const [isTryLiveOpen, setIsTryLiveOpen] = useState(false);
-  const [isBusinessTrialOpen, setIsBusinessTrialOpen] = useState(false);
-  const [isCheckoutOpen, setIsCheckoutOpen] = useState(false);
   const [legalType, setLegalType] = useState<"privacy" | "terms" | null>(null);
 
   useEffect(() => {
@@ -19,16 +13,7 @@ export default function Layout() {
       if (!anchor) return;
       const href = anchor.getAttribute("href") || "";
 
-      if (href === "#try-live") {
-        e.preventDefault();
-        setIsTryLiveOpen(true);
-      } else if (href === "#try-business") {
-        e.preventDefault();
-        setIsBusinessTrialOpen(true);
-      } else if (href === "#pay" || href === "#checkout") {
-        e.preventDefault();
-        setIsCheckoutOpen(true);
-      } else if (href === "#privacy") {
+      if (href === "#privacy") {
         e.preventDefault();
         setLegalType("privacy");
       } else if (href === "#terms") {
@@ -87,26 +72,6 @@ export default function Layout() {
       <main className="flex-grow" data-button="default" data-card="filled" data-pattern="none">
         <Outlet />
       </main>
-
-      {/* Self-Service Interactive Modals */}
-      <TryLiveModal
-        isOpen={isTryLiveOpen}
-        onClose={() => setIsTryLiveOpen(false)}
-        onOpenBusinessTrial={() => setIsBusinessTrialOpen(true)}
-        onOpenCheckout={() => setIsCheckoutOpen(true)}
-      />
-
-      <BusinessTrialModal
-        isOpen={isBusinessTrialOpen}
-        onClose={() => setIsBusinessTrialOpen(false)}
-        onOpenLiveDemo={() => setIsTryLiveOpen(true)}
-        onOpenCheckout={() => setIsCheckoutOpen(true)}
-      />
-
-      <CheckoutOnboardingModal
-        isOpen={isCheckoutOpen}
-        onClose={() => setIsCheckoutOpen(false)}
-      />
 
       <LegalModal
         isOpen={legalType !== null}
